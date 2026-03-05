@@ -4,3 +4,5 @@
 Need nohup and python3.7 or above required
 
 python colo.py > output.txt to run
+
+已停止维护
