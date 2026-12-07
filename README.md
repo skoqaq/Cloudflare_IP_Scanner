@@ -1,35 +1,35 @@
 # Cloudflare IP Scanner
 
-一个扫描 Cloudflare IP 地址及其地理位置的工具。
+一个扫描 Cloudflare Anycast IP 并获取其 `CF-RAY` 节点标识的轻量多线程工具。
 
-## 要求
+## 环境要求
 
-- Python 3.7 或更高版本
-- `nohup` 命令（Linux/macOS）
+- Python 3.10+
+- 安装依赖：
+
+```bash
+pip install -r requirements.txt
+```
 
 ## 使用方法
 
-### 基础运行
 ```bash
-python colo.py > output.txt
+# 默认读取 colo-data.txt，10 线程，超时 2.0s
+python colo.py
+
+# 自定义输入文件、输出文件、线程数与超时时间
+python colo.py --input colo-data.txt --output output.txt --workers 20 --timeout 1.5
 ```
 
-### 后台运行（推荐）
-```bash
-nohup python colo.py > output.txt 2>&1 &
-```
+### 参数说明
 
-### 查看进度
-```bash
-tail -f output.txt
-```
+| 参数 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `-i`, `--input` | `colo-data.txt` | 输入 IP 列表文件（每行一个 IP，支持 `#` 注释） |
+| `-o`, `--output` | 无 | 可选输出文件路径，用于保存检测结果 |
+| `-w`, `--workers` | `10` | 并发线程数 |
+| `-t`, `--timeout` | `2.0` | 单次 HTTP HEAD 请求超时时间（秒） |
 
 ## 注意事项
 
-- 扫描可能耗时较长，建议使用 `nohup` 后台运行
-- 仅供学习和研究使用
-- 该项目已停止维护
-
-## 输出
-
-结果保存在 `output.txt` 中，包含 IP 地址、地理位置等信息。
+- 仅供网络测试与学习研究使用。
