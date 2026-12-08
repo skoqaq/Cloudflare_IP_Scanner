@@ -18,7 +18,8 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Syntax and CLI check
+      - name: Syntax, CLI, and unit tests
         run: |
-          python -m py_compile colo.py
+          python -m py_compile colo.py tests/test_colo.py
           python colo.py --help
+          python -m unittest discover -s tests -v
