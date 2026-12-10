@@ -59,7 +59,8 @@ def worker(
             except queue.Empty:
                 return
             try:
-                resp = session.head(f"http://{ip}", timeout=timeout)
+                host = f"[{ip}]" if ":" in ip and not ip.startswith("[") else ip
+                resp = session.head(f"http://{host}", timeout=timeout)
                 cf_ray = resp.headers.get("CF-RAY")
                 if cf_ray:
                     line = f"{ip} {cf_ray}"

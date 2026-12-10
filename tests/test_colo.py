@@ -72,6 +72,21 @@ class ColoScannerTests(unittest.TestCase):
         fake_session.close.assert_called_once()
         self.assertEqual(out.getvalue().strip(), "1.1.1.1 8abc123-HKG")
 
+    def test_worker_brackets_ipv6_addresses(self) -> None:
+        q: queue.Queue[str] = queue.Queue()
+        q.put("2606:4700::1")
+        out = StringIO()
+        lock = threading.Lock()
+        fake_resp = mock.Mock(headers={"CF-RAY": "8abc123-SJC"})
+        fake_session = mock.Mock()
+        fake_session.head.return_value = fake_resp
+
+        with mock.patch.object(colo.requests, "Session", return_value=fake_session):
+            colo.worker(q, 2.0, lock, out)
+
+        fake_session.head.assert_called_once_with("http://[2606:4700::1]", timeout=2.0)
+        self.assertEqual(out.getvalue().strip(), "2606:4700::1 8abc123-SJC")
+
 
 if __name__ == "__main__":
     unittest.main()
