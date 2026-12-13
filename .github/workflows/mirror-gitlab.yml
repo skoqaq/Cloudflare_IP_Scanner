@@ -1,0 +1,33 @@
+name: Mirror to GitLab
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Push branches and tags to GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$GITLAB_TOKEN" ]; then
+            echo "::notice::GITLAB_TOKEN secret is not set; skipping GitLab mirror."
+            exit 0
+          fi
+          git fetch --prune --tags origin
+          git remote set-head origin -d || true
+          git remote add gitlab "https://oauth2:${GITLAB_TOKEN}@gitlab.com/skoqaq/Cloudflare_IP_Scanner.git"
+          git push --force --prune gitlab "refs/remotes/origin/*:refs/heads/*"
+          git push --force --tags gitlab
