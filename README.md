@@ -33,6 +33,20 @@ python colo.py --colo HKG,NRT,SIN --sort --json --output result.json
 | `--sort` | 关闭 | 按延迟（ms）从低到高排序输出 |
 | `--json` | 关闭 | 以 JSON 格式输出结构化结果 |
 
+## 预编译版本（Windows）
+
+不想配 Python 环境的话，可以直接从 [Releases](https://github.com/skoqaq/Cloudflare_IP_Scanner/releases) 下载已做 Authenticode 代码签名的单文件版本 `cf-ip-scanner.exe` 与配套的 `colo-data.txt`：
+
+```powershell
+# 核对文件哈希与 GPG 分离签名（可选）
+Get-FileHash .\cf-ip-scanner.exe -Algorithm SHA256
+Get-Content .\SHA256SUMS.txt
+gpg --verify .\SHA256SUMS.txt.asc .\SHA256SUMS.txt
+
+# 验证可执行文件数字签名
+Get-AuthenticodeSignature .\cf-ip-scanner.exe
+```
+
 ## 注意事项
 
 - 仅供网络测试与学习研究使用。
