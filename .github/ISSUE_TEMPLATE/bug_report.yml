@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a bug or unexpected behavior in Cloudflare_IP_Scanner
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the issue clearly. **Never paste tokens, passwords, private keys, or personal data.**
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "For example: Python 3.12, Windows 11 or Linux"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Steps to reproduce and sanitized output
+      description: Paste commands and sanitized logs (redact any secrets or personal data).
+      render: shell
