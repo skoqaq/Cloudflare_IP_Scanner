@@ -1,0 +1,19 @@
+name: Feature request
+description: Propose a feature or improvement for Cloudflare_IP_Scanner
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What problem or workflow does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior, CLI flags, or changes you have in mind.
+    validations:
+      required: true
